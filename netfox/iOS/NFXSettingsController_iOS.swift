@@ -249,6 +249,15 @@ class NFXSettingsController_iOS: NFXSettingsController, UITableViewDelegate, UIT
             }
             
             present(mailComposer, animated: true, completion: nil)
+        } else {
+            let activityVC = UIActivityViewController(activityItems: [NFXPath.sessionLogURL], applicationActivities: nil)
+
+            if let popover = activityVC.popoverPresentationController {
+                popover.sourceView = self.view
+                popover.sourceRect = self.view.bounds
+            }
+
+            present(activityVC, animated: true)
         }
     }
     
